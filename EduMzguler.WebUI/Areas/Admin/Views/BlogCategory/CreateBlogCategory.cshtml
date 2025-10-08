@@ -1,0 +1,18 @@
+﻿@model CreateBlogCategoryDto
+@{
+    ViewData["Title"] = "Yeni Blog Kategorisi Ekleme";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<form method="post">
+    <label>Blog Kategori Adı </label>
+    <input type="text" asp-for="Name" class="form-control" />
+    <span asp-validation-for="Name" calss ="test-danger"></span>
+    <br />
+ 
+    <button> class="btn btn-outline-primary">Kaydet</button>
+
+
+</form>
+
+

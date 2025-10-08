@@ -1,0 +1,41 @@
+﻿@model List<ResultBlogCategoryDto>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@{
+    int count = 0;
+}
+
+<table class="table table-hover">
+
+    <tr>
+        <th>#</th>
+        <th>Blog Kategıori Adı</th>
+
+        <th></th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        count++;
+        <tr>
+
+            <th>@count</th>
+            <td><img src="@item.Name" style="height:75px;width:75px" /> </td>
+            
+            <td>
+                <a asp-action="DeleteBlogCategory" asp-controller="BlogCategory" asp-area="Admin" asp-route-id="@item.BlogCategoryId" class="btn btn-outline-danger">Sİl</a>
+                <a asp-action="UpdateBlogCategory" asp-controller="BlogCategory" asp-area="Admin" asp-route-id="@item.BlogCategoryId" class="btn btn-outline-info">Güncelle</a>
+
+            </td>
+
+        </tr>
+    }
+</table>
+
+<br />
+<a asp-action="CreateBlogCategory" asp-controller="BlogCategory" asp-area="Admin" class="btn btn-outline-primary">Yeni Kategori Alanı ekle</a>
+
+
+
